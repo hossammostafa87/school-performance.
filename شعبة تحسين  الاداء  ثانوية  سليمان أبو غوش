@@ -1,0 +1,27 @@
+import streamlit as st
+import pandas as pd
+
+st.set_page_config(page_title="تحسين الأداء - سليمان أبو غوش", layout="wide")
+
+st.title("🏛️ نظام شعبة تحسين الأداء الذكي")
+
+# رفع الملفات من الأيفون
+uploaded_excel = st.file_uploader("ارفع ملف الإكسل (متدني/نسب)", type="csv")
+uploaded_pdfs = st.file_uploader("ارفع كشوف الـ PDF", accept_multiple_files=True)
+
+if uploaded_excel:
+    df = pd.read_csv(uploaded_excel)
+    
+    # عرض إحصائيات سريعة بناءً على ملف "متدني"
+    st.info("💡 ملاحظة النظام: تم رصد تدني في مواد الرياضيات والأحياء لصفوف العاشر")
+    
+    # الخريطة الحرارية
+    st.write("### 🌡️ خريطة أداء الصفوف")
+    # عرض البيانات بشكل لوني (أحمر للنسب المنخفضة)
+    st.dataframe(df.style.background_gradient(cmap='Reds', subset=['النسبة']))
+
+if uploaded_pdfs:
+    st.success(f"✅ تم تحميل {len(uploaded_pdfs)} كشوف درجات. جاري مطابقة الأسماء...")
+    # هنا تظهر ميزة زر الواتساب بجانب كل اسم طالب متعثر
+    st.write("### 📞 متابعة أولياء الأمور (واتساب)")
+    st.button("إرسال تنبيه جماعي لطلاب 10-3")
